@@ -57,6 +57,38 @@ st.markdown("""
         border-radius: 8px;
         border: none;
     }
+    /* Form Labels */
+[data-testid="stWidgetLabel"] p,
+.stTextInput label,
+.stNumberInput label,
+.stSelectbox label,
+.stDateInput label {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+}
+
+/* Input Fields */
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input,
+.stTextArea textarea {
+    background-color: white !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+}
+
+/* Select Box */
+.stSelectbox div[data-baseweb="select"] > div {
+    background-color: white !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+}
+
+/* Sidebar Text */
+[data-testid="stSidebar"] * {
+    color: #1e293b;
+}
 
     @media (max-width: 600px) {
         h1 {
