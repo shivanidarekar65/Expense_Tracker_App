@@ -15,29 +15,47 @@ st.set_page_config(
     page_icon="💰",
     layout="wide"
 )
+
 st.markdown("""
 <style>
+    .stApp {
+        background-color: #f8fafc;
+        color: #1e293b;
+    }
+
     .block-container {
-        padding-top: 2rem;
-        padding-bottom: 2rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+        padding: 2rem 1rem;
+        max-width: 1200px;
     }
 
     [data-testid="stMetric"] {
-        background-color: #f0f2f6 !important;
-        padding: 15px !important;
-        border-radius: 10px !important;
+        background-color: white !important;
+        padding: 22px !important;
+        border-radius: 14px !important;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
     }
 
     [data-testid="stMetricValue"],
     [data-testid="stMetricLabel"],
     [data-testid="stMetricLabel"] p {
-        color: #000000 !important;
+        color: #0f172a !important;
     }
 
-    h1 {
-        font-size: 28px !important;
+    h1, h2, h3 {
+        color: #1e293b !important;
+    }
+
+    [data-testid="stSidebar"] {
+        background-color: #eaf0ff;
+    }
+
+    .stButton button,
+    .stFormSubmitButton button {
+        background-color: #2563eb;
+        color: white;
+        border-radius: 8px;
+        border: none;
     }
 
     @media (max-width: 600px) {
@@ -80,21 +98,39 @@ if page == "Dashboard":
     st.subheader("📋 Transaction History")
 
     if transactions:
+
+        header = st.columns([1.5, 1, 1.2, 1.2, 1])
+
+        header[0].markdown("**Date**")
+        header[1].markdown("**Type**")
+        header[2].markdown("**Category**")
+        header[3].markdown("**Amount**")
+        header[4].markdown("**Action**")
+
+        st.divider()
+
         for t in transactions:
-            col1, col2 = st.columns([4, 1])
+            row = st.columns([1.5, 1, 1.2, 1.2, 1])
 
-            with col1:
-                st.write(
-                    f"**{t[1]}** | ₹{t[2]:,.2f} | "
-                    f"{t[3]} | {t[4]} | 📅 {t[5]}"
-                )
+            row[0].write(
+                t[5] if t[5] and t[5] != "None" else "Not available"
+            )
 
-            with col2:
-                if st.button("🗑️ Delete", key=f"delete_{t[0]}"):
-                    delete_transaction(t[0])
-                    st.rerun()
+            if t[1] == "Income":
+                row[1].markdown("🟢 Income")
+            else:
+                row[1].markdown("🔴 Expense")
+
+            row[2].write(t[3])
+            row[3].write(f"₹{t[2]:,.2f}")
+
+            if row[4].button("🗑️", key=f"delete_{t[0]}"):
+                delete_transaction(t[0])
+                st.rerun()
+
     else:
         st.info("No transactions added yet.")
+
 
 # ADD TRANSACTION
 elif page == "Add Transaction":
@@ -136,6 +172,7 @@ elif page == "Add Transaction":
 
             st.success("Transaction added successfully!")
             st.rerun()
+
 
 # ANALYTICS
 elif page == "Analytics":
