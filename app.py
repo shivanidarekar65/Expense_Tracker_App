@@ -24,10 +24,12 @@ st.markdown("""
         padding-right: 1rem;
     }
 
-    [data-testid="stMetric"] {
-        background-color: #f0f2f6;
-        padding: 12px;
-        border-radius: 10px;
+        [data-testid="stMetricValue"] {
+        color: black !important;
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: #333333 !important;
     }
 
     h1 {
